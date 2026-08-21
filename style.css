@@ -5,11 +5,30 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
+    font-family: "JetBrains Mono", monospace;
     background-color: #090040;
     color: #fff;
     min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
 }
+
+
+.background-video {
+    position: fixed;
+    inset: 0;
+
+    width: 100vw;
+    height: 100vh;
+
+    object-fit: cover;
+
+    z-index: -1;
+}
+
 
 nav {
     width: 10%;      /* sidebar width */
@@ -17,27 +36,47 @@ nav {
     position: fixed;   /* keep it in place */
     left: 0;           /* stick to the left edge */
     top: 0;            /* start at the top */
-    background-image: url("images/starry_night_overcrowded.png");
+    background-image: url("images/bgggg.png");
 
     & ul{
         margin-top: 40%;
         & li{
+            padding-bottom:20%;
             font-size: 30px;
             margin-bottom: 15px;
             font-weight: bold;
+            & a{
+                animation: colorChange 3s ease-in-out infinite;
+            }
+            
         }
     }
 }
 
+@keyframes colorChange {
+            0% {
+                color: #F73374;
+            }
+
+            50% {
+                color: #B13BFF;
+            }
+
+            100% {
+                color: #F73374;
+            }
+            }
+
 header{
     margin-left: 10%;
+    padding-right: 10%;
     position: fixed;
     top: 0;
     width: 100%;
     text-align: center;
-    background-color: #471396;
+    background-color: #080D3B;
     & h1{
-        color: #FFCC00;
+        color: #F73374;
         font-size:4rem;
     }
 }
@@ -46,17 +85,50 @@ header{
     height: 200px;
     border-radius: 50%;
     }
+
+
+.dots::after {
+            content: "";
+            animation: dots 1.5s steps(4, end) infinite;
+        }
+
+    @keyframes dots {
+         0% {
+           content: "";
+        }
+
+        25% {
+            content: ".";
+        }
+
+        50% {
+            content: "..";
+        }
+
+        75% {
+            content: "...";
+        }
+
+        100% {
+            content: "";
+        }
+    }
 main {
     padding-top: 100px;
     margin-left: 15%;
+    margin-right: 10%;
 
     & h2{
             font-size: 50px;
-            color:#FFCC00;
+            color:#F73374;
         }
 
     & #about{ 
+       
+        background-color: #090040;
+        border-radius: 5%;
         padding-top:3%;
+        padding-left: 3%;
         & #intro{
             margin-top: 2%;
             display: flex;
@@ -67,7 +139,11 @@ main {
     }
 
     & #skills{
+        background-color: #090040;
+        border-radius: 5%;
+        margin-top:7%;
         padding-top:3%;
+        padding-left: 3%;
         font-size: 30px;
         & ul{
             margin-top: 2%;
@@ -81,8 +157,39 @@ main {
         }
     }
 
-    & #projects{
+    & #software{
+        padding-left: 3%;
+        margin-top:7%;
+        & h2 {
+            background-color: #090040;
+            margin-right: 75%;
+            border-radius: 10%;
+        }
         padding-top:3%;
+        font-size: 30px;
+        & ul{
+            margin-top: 2%;
+            display: flex;
+            align-items: center;
+            gap:100px;
+            padding-left: 2%;
+            & li {
+                margin-bottom: 10px;
+                & img{
+                    width: 100px;
+                    height: 100px;
+                }
+            }
+        }
+    }
+
+    & #projects{
+        padding-left: 3%;
+        background-color: #090040;
+        margin-top:7%;
+        border-radius: 10%;
+        padding-top:3%;
+        padding-bottom: 3%;
         & ul{
             margin-top: 2%;
             display: flex;
@@ -108,7 +215,12 @@ main {
     }
 
     & #contact{
+        padding-left: 3%;
+        background-color: #090040;
+        border-radius: 5%;
+        margin-top:7%;
         padding-top:3%;
+        padding-bottom: 4%;
         & ul{
             margin-top: 2%;
             & li{
@@ -140,14 +252,3 @@ a {
     text-decoration: none; /* removes underline */
 }
 
-a:visited {
-    color: #B13BFF;   /* keeps visited links same color */
-}
-
-a:hover {
-    color: #FFCC00;    /* when mouse is over */
-}
-
-a:active {
-    color: #471396;  /* when clicking */
-}
